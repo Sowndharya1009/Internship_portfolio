@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(120deg, rgb(246, 215, 255), #ebf7ff);
+            margin: 0;
+            padding: 0;
+            transition: 0.4s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: linear-gradient(rgb(243, 255, 255),rgb(216, 184, 255) );
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+  .profile-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;   /* prevents image from pushing outside */
+}
+header > div {
+    max-width: 65%;
+}
+
+
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        header p {
+            color: #777;
+        }
+
+        .clock {
+            text-align: center;
+            font-size: 18px;
+            margin: 15px 0;
+            color: #3498db;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+            position: sticky;
+            top: 0;
+            background:linear-gradient(white,rgb(69, 74, 80));
+            padding: 10px;
+            z-index: 10;
+            border-radius: 20px;
+        }
+
+        nav button {
+            padding: 10px 18px;
+            margin: 5px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        
+            button {
+            padding: 10px 18px;
+            margin: 5px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #2c80b4;
+        }
+        
+
+        nav button:hover {
+            background: #2c80b4;
+        }
+
+        section {
+            margin-top: 60px;
+            padding-top: 40px;
+            animation: fade 0.6s ease-in;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section h2 {
+            color: #34495e;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .skills .bar {
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .skills .progress {
+            height: 20px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0;
+            animation: load 1.5s forwards;
+        }
+
+        @keyframes load {
+            from { width: 0; }
+            to { width: var(--level); }
+        }
+
+        .dark {
+            background: linear-gradient(120deg, #121212, #1e1e1e);
+        }
+
+        .dark .container,
+        .dark nav {
+            background: #2b2b2b;
+        }
+
+        .dark h1,
+        .dark h2,
+        .dark p,
+        .dark a {
+            color: #f1f1f1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .card {
+    background: #f7f9fb;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.card p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 15px;
+}
+
+.dark .card {
+    background:white;
+}
+#certificateModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    animation: zoom 0.3s ease;
+}
+
+@keyframes zoom {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.project-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #3498db;
+    color: white;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}
+.project-btn:hover {
+    background: #2c80b4;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header > div {
+        max-width: 100%;
+    }
+
+    .profile-img {
+        width: 140px;
+        height: 140px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    section {
+        margin-top: 40px;
+        padding-top: 20px;
+    }
+}
+
+/* 📱 SMALL MOBILE */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    nav button {
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+    <div>
+        <h1>Sowndharya</h1>
+        <p>Front-end Developer</p>
+    </div>
+
+    <img src="img/pro pic.png" alt="Profile" class="profile-img">
+</header>
+
+
+    <div class="clock" id="clock"></div>
+
+    <nav>
+        <button onclick="scrollToSection('about')">About</button>
+        <button onclick="scrollToSection('skills')">Skills</button>
+        <button onclick="scrollToSection('internships')">Interships</button>
+        <button onclick="scrollToSection('certificates')">Certificates</button>
+        <button onclick="scrollToSection('projects')">Projects</button>
+        <button onclick="scrollToSection('contact')">Contact</button>
+        <button onclick="toggleTheme()">Theme</button>
+    </nav>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I am Sowndharya, a Third-year engineering student with a passion for software development.
+Skilled in front-end technologies like HTML, CSS, JavaScript, and React, I enjoy creating intuitive and userfriendly web interfaces. My growing interest in full-stack development drives me to explore back-end
+technologies and deepen my understanding of software engineering.
+        </p>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>Skills</h2>
+
+        <p>C Programming</p>
+        <div class="bar">
+            <div class="progress" style="--level:85%"></div>
+        </div>
+
+        <p>HTML & CSS</p>
+        <div class="bar">
+            <div class="progress" style="--level:90%"></div>
+        </div>
+
+        <p>JavaScript</p>
+        <div class="bar">
+            <div class="progress" style="--level:70%"></div>
+        </div>
+    </section>
+     <section id="internships">
+    <section id="internships">
+    <h2>Internships</h2>
+
+    <div class="card">
+        <h3>Database Intern</h3>
+        <p><strong>Company:</strong> NLC India Limited</p>
+        <p><strong>Duration:</strong> July 2024 – July 2024</p>
+        <p>
+            Worked on Database Management Systems (DBMS).
+            Gained practical experience with database design and implementation.
+        </p>
+        <button onclick="openCertificate('img/in1.jpg')">Certificate</button>
+    </div>
+
+    <div class="card">
+        <h3>Full Stack Intern</h3>
+        <p><strong>Company:</strong> Edu-Versity</p>
+        <p><strong>Duration:</strong> December 2024 – January 2025</p>
+        <p>Worked on Full Stack Web Development.</p>
+        <button onclick="openCertificate('img/edu.jpeg')">Certificate</button>
+    </div>
+
+    <div class="card">
+        <h3>Web Development Intern</h3>
+        <p><strong>Company:</strong> Technotous Technologies</p>
+        <p><strong>Duration:</strong> June 2025 – July 2025</p>
+        <p>
+            Worked on AI project – AI-Powered Medical Debris Detection
+            and Removal System.
+        </p>
+        <button onclick="openCertificate('img/in.jpg')">Certificate</button>
+    </div>
+</section>
+<div id="certificateModal" onclick="closeCertificate()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <img id="certificateImage" src="" alt="Certificate" style="width:100%; border-radius:10px;">
+    </div>
+</div>
+
+
+</section>
+
+<section id="certificates">
+    <h2>Certificates</h2>
+
+    <div class="card">
+        <h3>HTML Certificate</h3>
+        <p>Issued by Infosys Springboard</p>
+        <button onclick="openCertificate('img/css.jpeg')">Certificate</button>
+    </div>
+    <div class="card">
+        <h3>Css Certificate</h3>
+        <p>Issued by Infosys Springboard</p>
+        <button onclick="openCertificate('img/Html.jpeg')">Certificate</button>
+    </div>
+
+    <div class="card">
+        <h3>JavaScript Basics</h3>
+        <p>Issued by Infosys Springboard</p>
+        <button onclick="openCertificate('img/JS.jpeg')">Certificate</button>
+    </div>
+    <div class="card">
+        <h3>Python for Data Science</h3>
+        <p>Issued by Cognitive class</p>
+        <button onclick="openCertificate('img/py.jpeg')">Certificate</button>
+    </div>
+
+</section>
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="card">
+        <h3>AI-Tools directory</h3>
+        <p>A responsive web application built with React.js, showcasing a curated list of popular AI tools. The directory includes categorized listings, brief descriptions, and direct links for easy access. Designed with a clean layout and smooth navigation to help users quickly explore different AI tools.</p>
+        <button><a href="https://sowndharya1009.github.io/sample/" target="_blank" class="project-btn">
+            View Live Project
+        </a></button>
+    </div>
+    <div class="card">
+        <h3>E-Commerce Web page</h3>
+        <p>Fleetly is a responsive e-commerce website built with HTML, CSS, and JavaScript. It features product browsing, a shopping cart, and vendor store UI. Designed for a smooth user experience, with plans to add backend support using Node.js and MongoDB.</p>
+        <button><a href="https://sowndharya1009.github.io/wesiteProject/web.html" target="_blank" class="project-btn">
+            View Live Project
+        </a></button>
+    </div>
+    <div class="card">
+        <h3>Own Portfolio</h3>
+        <p>A responsive and interactive portfolio website built using React.js, HTML, CSS, and JavaScript. Showcases projects, skills, and contact information with a clean layout and smooth user experience. Designed to reflect personal style and front-end development skills.</p>
+        <button><a href="https://sowndharya1009.github.io/portfinal/" target="_blank" class="project-btn">
+            View Live Project
+        </a></button>
+    </div>
+    
+
+</section>
+
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:sowndharya.m0910@gmail.com">sowndharya.m0910@gmail.com</a></p>
+        <p>Mobile: <a href="tel:8122690706">+91 8122690706</a></p>
+        <p>LinkedIn: 
+            <a href="https://www.linkedin.com/in/sowndharya-manoharan-34a175296" target="_blank">
+                Sowndharya Manoharan
+            </a>
+        </p>
+        <p>Github: 
+            <a href="https://github.com/Sowndharya1009" target="_blank">
+                Sowndharya1009
+            </a>
+        </p>
+        
+    </section>
+
+    <footer>
+        © 2025 Sowndharya | Portfolio
+    </footer>
+
+</div>
+
+<script>
+    // Live Clock
+    function updateClock() {
+        document.getElementById("clock").innerHTML =
+            "🕒 " + new Date().toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Smooth Navigation
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+        document.body.classList.toggle("dark");
+    }
+
+    // Contact Alert
+    
+    
+function openCertificate(imageSrc) {
+    document.getElementById("certificateImage").src = imageSrc;
+    document.getElementById("certificateModal").style.display = "flex";
+}
+
+function closeCertificate() {
+    document.getElementById("certificateModal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
